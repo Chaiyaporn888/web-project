@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>อนาคตของ AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Anuphan:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Anuphan',sans-serif;
+  background:black;
+  color:#e0f7ff;
+  overflow:hidden;
+}
+#matrix{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+.neon-box{
+  max-width:1100px;
+  margin:30px auto;
+  padding:30px;
+  background:rgba(10,20,50,.7);
+  border:1px solid #00f7ff;
+  border-radius:16px;
+  box-shadow:0 0 20px #00f7ff;
+}
+h1,h2{
+  font-family:'Orbitron',sans-serif;
+  text-align:center;
+  color:#00f7ff;
+  text-shadow:0 0 15px #00f7ff;
+}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+nav a{
+  color:white;
+  padding:8px 16px;
+  border:1px solid #00f7ff;
+  border-radius:20px;
+  text-decoration:none;
+}
+nav a.active{
+  background:#00f7ff;
+  color:black;
+}
+p{
+  font-size:18px;
+  line-height:1.9;
+}
+footer{
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  color:#00f7ff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header class="neon-box">
+  <h1>อนาคตของปัญญาประดิษฐ์ (AI)</h1>
+</header>
+
+<nav class="neon-box">
+  <a href="index.html">หน้าแรก</a>
+  <a href="what-is-ai.html">AI คืออะไร</a>
+  <a href="types.html">ประเภท AI</a>
+  <a href="applications.html">การใช้งาน</a>
+  <a href="future.html" class="active">อนาคต</a>
+  <a href="benefits.html">ข้อดีและข้อจำกัดของ AI</a>
+  <a href="machine-learning.html">Machine Learning</a>
+  <a href="deep-learning.html">Deep Learning</a>
+  <a href="about.html">เกี่ยวกับผู้จัดทำ</a>
+</nav>
+
+<section class="neon-box">
+  <h2>AI กับโลกในอนาคต</h2>
+  <p>
+    ในอนาคต ปัญญาประดิษฐ์ (AI) จะมีบทบาทสำคัญมากขึ้นในชีวิตประจำวัน
+    และกลายเป็นส่วนหนึ่งของการทำงานในหลายอุตสาหกรรม
+  </p>
+  <p>
+    AI จะช่วยเพิ่มประสิทธิภาพในการทำงาน ลดต้นทุน
+    และช่วยให้มนุษย์สามารถตัดสินใจได้แม่นยำยิ่งขึ้น
+  </p>
+  <p>
+    อย่างไรก็ตาม การพัฒนา AI ต้องคำนึงถึงจริยธรรม ความปลอดภัย
+    และผลกระทบต่อการจ้างงานของมนุษย์
+  </p>
+</section>
+
+<footer class="neon-box">
+  © 2026 เว็บไซต์ความรู้ AI
+</footer>
+
+<script>
+/* MATRIX BACKGROUND */
+const m=document.getElementById("matrix");
+const ctx=m.getContext("2d");
+m.width=innerWidth;
+m.height=innerHeight;
+
+const chars="01AI";
+const size=16;
+const cols=m.width/size;
+const drops=Array(Math.floor(cols)).fill(1);
+
+setInterval(()=>{
+  ctx.fillStyle="rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,m.width,m.height);
+  ctx.fillStyle="#00f7ff";
+  ctx.font=size+"px monospace";
+  drops.forEach((y,i)=>{
+    ctx.fillText(chars[Math.random()*chars.length|0],i*size,y*size);
+    if(y*size>m.height && Math.random()>0.98)drops[i]=0;
+    drops[i]++;
+  });
+},50);
+</script>
+
+</body>
+</html>
